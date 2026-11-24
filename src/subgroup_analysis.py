@@ -24,6 +24,7 @@ import yaml
 from scipy.sparse import hstack
 
 from bias_eval import bnsp_auc, bpsn_auc, subgroup_auc
+from subgroup_stats import bootstrap_subgroups, holm, percentile_ci, two_proportion_z
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,6 +119,44 @@ def subgroup_aucs(y_true, scores, identities, names):
     return out
 
 
+def add_significance(table, alpha):
+    """Two-proportion z-test of group vs background FPR and FNR, Holm-corrected
+    over the groups at this threshold."""
+    names = list(table["subgroups"])
+    for key, (err, ok) in (("fpr", ("fp", "tn")), ("fnr", ("fn", "tp"))):
+        raw = []
+        for name in names:
+            g = table["subgroups"][name]["group"]
+            b = table["subgroups"][name]["background"]
+            z, p = two_proportion_z(g[err], g[err] + g[ok], b[err], b[err] + b[ok])
+            table["subgroups"][name].setdefault("tests", {})[key] = {"z": z, "p": p}
+            raw.append(p)
+        for name, p_adj in zip(names, holm(raw)):
+            test = table["subgroups"][name]["tests"][key]
+            test["p_holm"] = float(p_adj)
+            test["significant"] = bool(p_adj < alpha)
+    table["significance"] = {"test": "two-proportion z-test", "correction": "holm", "alpha": alpha}
+
+
+def add_confidence_intervals(tables, aucs, boot, confidence, n_resamples):
+    for table in tables:
+        dist = boot["rates"][table["threshold"]]
+        for name, row in table["subgroups"].items():
+            d = dist[name]
+            row["ci"] = {
+                side: {k: percentile_ci(d[side][k], confidence) for k in RATE_KEYS}
+                for side in ("group", "background")
+            }
+            row["ci"]["gap"] = {
+                k: percentile_ci(d["group"][k] - d["background"][k], confidence) for k in RATE_KEYS
+            }
+        table["confidence_interval"] = {
+            "method": "percentile bootstrap", "confidence": confidence, "n_resamples": n_resamples,
+        }
+    for name, row in aucs.items():
+        row["ci"] = {k: percentile_ci(v, confidence) for k, v in boot["auc"][name].items()}
+
+
 def threshold_tag(threshold):
     """0.58 -> '058', used in column names."""
     return f"{round(threshold * 100):03d}"
@@ -128,7 +167,7 @@ def flat_rows(tables, aucs):
     for table in tables:
         for name, row in table["subgroups"].items():
             g, b, gap = row["group"], row["background"], row["gap"]
-            rows.append({
+            out = {
                 "threshold": table["threshold"],
                 "group": name,
                 "n": g["n"],
@@ -142,8 +181,20 @@ def flat_rows(tables, aucs):
                 "fpr_gap": gap["fpr"],
                 "fnr_gap": gap["fnr"],
                 "precision_gap": gap["precision"],
-                **aucs[name],
-            })
+            }
+            ci = row.get("ci")
+            if ci:
+                for k in ("fpr", "fnr"):
+                    out[f"{k}_ci_low"], out[f"{k}_ci_high"] = ci["group"][k]
+                    out[f"{k}_gap_ci_low"], out[f"{k}_gap_ci_high"] = ci["gap"][k]
+            for k, test in row.get("tests", {}).items():
+                out[f"{k}_p_holm"] = test["p_holm"]
+                out[f"{k}_significant"] = test["significant"]
+            for k in ("subgroup_auc", "bpsn_auc", "bnsp_auc"):
+                out[k] = aucs[name][k]
+                if "ci" in aucs[name]:
+                    out[f"{k}_ci_low"], out[f"{k}_ci_high"] = aucs[name]["ci"][k]
+            rows.append(out)
     return pd.DataFrame(rows)
 
 
@@ -179,6 +230,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out-dir", default=str(ROOT / "metrics"))
     p.add_argument("--predictions", default=str(ROOT / "data" / "processed" / "per_comment_predictions.parquet"))
+    p.add_argument("--plots-dir", default=str(ROOT / "plots"))
+    p.add_argument("--no-plots", action="store_true")
     a = p.parse_args()
 
     params = yaml.safe_load((ROOT / "params.yaml").read_text(encoding="utf-8"))
@@ -227,6 +280,17 @@ def main():
     included = list(tables[0]["subgroups"])
     aucs = subgroup_aucs(y_true, probs, identities, included)
 
+    alpha = float(cfg["alpha"])
+    for table in tables:
+        add_significance(table, alpha)
+    n_resamples = int(cfg["bootstrap_resamples"])
+    if n_resamples > 0:
+        print(f"Bootstrapping {n_resamples} resamples...")
+        boot = bootstrap_subgroups(
+            y_true, probs, identities, included, thresholds, n_resamples, int(cfg["seed"])
+        )
+        add_confidence_intervals(tables, aucs, boot, float(cfg["confidence"]), n_resamples)
+
     result = {
         "n_eval": int(len(eval_df)),
         "label_rule": f"{data_cfg['score_column']} >= {data_cfg['target_threshold']}",
@@ -243,6 +307,10 @@ def main():
     flat.to_csv(out_dir / "subgroup_errors.csv", index=False, float_format="%.6f")
 
     print(f"Wrote {pred_path.relative_to(ROOT)} and metrics/subgroup_errors.{{json,csv}}")
+    if n_resamples > 0 and not a.no_plots:
+        from subgroup_plots import write_all
+        for path in write_all(result, tables, per_comment, a.plots_dir):
+            print(f"Wrote {Path(path).relative_to(ROOT)}")
     for table in tables:
         o = table["overall"]
         print(
@@ -250,16 +318,24 @@ def main():
             f"precision {o['precision']:.4f}  |  equalized-odds diff "
             f"{table['equalized_odds_difference']:.4f} ({table['equalized_odds_worst_group']})"
         )
-        print(f"{'group':<30}{'n':>6}{'base':>7}{'FPR':>7}{'bgFPR':>7}{'FPRgap':>8}"
-              f"{'FNR':>7}{'bgFNR':>7}{'FNRgap':>8}{'prec':>7}{'BPSN':>7}{'BNSP':>7}")
+        print(f"{'group':<30}{'n':>6}{'FPR':>7}{'bgFPR':>7}{'FPR gap [95% CI]':>24}{'':>2}"
+              f"{'FNR':>7}{'bgFNR':>7}{'FNR gap [95% CI]':>24}{'':>2}{'BPSN':>7}{'BNSP':>7}")
         rows = sorted(table["subgroups"].items(), key=lambda kv: -kv[1]["gap"]["fpr"])
+
+        def gap_text(row, k):
+            ci = row.get("ci", {}).get("gap", {}).get(k)
+            text = f"{row['gap'][k]:+.3f}" + (f" [{ci[0]:+.3f},{ci[1]:+.3f}]" if ci else "")
+            star = "*" if row["tests"][k]["significant"] else " "
+            return f"{text:>24}{star:>2}"
+
         for name, row in rows:
-            g, b, gap = row["group"], row["background"], row["gap"]
+            g, b = row["group"], row["background"]
             print(
-                f"{name:<30}{g['n']:>6}{g['base_rate']:>7.3f}{g['fpr']:>7.3f}{b['fpr']:>7.3f}"
-                f"{gap['fpr']:>+8.3f}{g['fnr']:>7.3f}{b['fnr']:>7.3f}{gap['fnr']:>+8.3f}"
-                f"{g['precision']:>7.3f}{aucs[name]['bpsn_auc']:>7.3f}{aucs[name]['bnsp_auc']:>7.3f}"
+                f"{name:<30}{g['n']:>6}{g['fpr']:>7.3f}{b['fpr']:>7.3f}{gap_text(row, 'fpr')}"
+                f"{g['fnr']:>7.3f}{b['fnr']:>7.3f}{gap_text(row, 'fnr')}"
+                f"{aucs[name]['bpsn_auc']:>7.3f}{aucs[name]['bnsp_auc']:>7.3f}"
             )
+        print(f"* = significant after Holm correction (alpha {alpha})")
 
 
 if __name__ == "__main__":

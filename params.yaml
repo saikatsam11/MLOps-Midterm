@@ -116,6 +116,12 @@ subgroup_analysis:
   thresholds: [0.5]
   # Also report at the validation best-F1 threshold (artifacts/model_metadata.json).
   use_best_f1_threshold: true
+  # Percentile bootstrap over the whole hold-out (0 = skip CIs and plots).
+  bootstrap_resamples: 1000
+  confidence: 0.95
+  seed: 42
+  # Group vs background FPR/FNR: two-proportion z-test, Holm-corrected.
+  alpha: 0.05
 
 tuning:
   # Grid for src/tune.py. Trials train on a subsample and are ranked by
