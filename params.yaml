@@ -110,6 +110,13 @@ gate:
   subgroup_auc_tolerance: 0.01
   bpsn_auc_tolerance: 0.01
 
+subgroup_analysis:
+  # src/subgroup_analysis.py: error rates per identity group on the
+  # identity hold-out. Groups smaller than bias.min_subgroup_size are skipped.
+  thresholds: [0.5]
+  # Also report at the validation best-F1 threshold (artifacts/model_metadata.json).
+  use_best_f1_threshold: true
+
 tuning:
   # Grid for src/tune.py. Trials train on a subsample and are ranked by
   # validation ROC-AUC; bias metrics are logged for comparison only.
