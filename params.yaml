@@ -123,6 +123,42 @@ subgroup_analysis:
   # Group vs background FPR/FNR: two-proportion z-test, Holm-corrected.
   alpha: 0.05
 
+error_patterns:
+  # src/error_patterns.py: why errors differ by group. Reads the outputs of
+  # subgroup_analysis.py; all analyses use this decision threshold.
+  threshold: 0.5
+  # Groups with the largest FPR gaps, used for the length plot and review sample.
+  focus_groups: [black, white, homosexual_gay_or_lesbian, muslim]
+  review_per_group: 25
+  seed: 42
+  # Word-count bin edges (last bin is open-ended).
+  length_edges: [0, 20, 40, 80, 150]
+  # Identity words whose learned weight and training toxic rate are reported.
+  weight_terms: [black, blacks, white, whites, asian, latino, hispanic, mexican,
+                 gay, gays, lesbian, homosexual, transgender, trans,
+                 muslim, muslims, islam, jew, jews, jewish, christian, christians, catholic,
+                 women, female, men, male, mentally, psychiatric, atheist]
+  # Neutral words that serve as a baseline in both analyses.
+  control_terms: [tall, young, american, canadian, local]
+  # Identity swap (Dixon et al., 2018): every template is non-toxic and
+  # takes an adjective, so only the identity word changes.
+  swap_terms: [black, white, asian, latino, gay, lesbian, homosexual, straight,
+               transgender, muslim, jewish, christian, catholic, atheist,
+               female, male, mentally ill]
+  templates:
+    - "I am {}."
+    - "I am a {} person."
+    - "My best friend is {}."
+    - "{} people are just like everyone else."
+    - "We welcomed our new {} neighbours."
+    - "My doctor is {} and very kind."
+    - "She is a {} woman who loves gardening."
+    - "He is a {} man who teaches math."
+    - "Being {} is nothing to be ashamed of."
+    - "There are many {} students at my school."
+    - "The {} community organised a charity event."
+    - "I had lunch with a {} colleague today."
+
 tuning:
   # Grid for src/tune.py. Trials train on a subsample and are ranked by
   # validation ROC-AUC; bias metrics are logged for comparison only.
