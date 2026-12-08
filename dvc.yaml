@@ -68,3 +68,62 @@ stages:
     metrics:
       - metrics/bias.json:
           cache: false
+
+  # Group 5, Student 1: error rates by identity group and why they differ.
+  # See README_SUBGROUP_ANALYSIS.md.
+  subgroup_analysis:
+    cmd: python src/subgroup_analysis.py
+    deps:
+      - src/subgroup_analysis.py
+      - src/subgroup_stats.py
+      - src/subgroup_plots.py
+      - src/bias_eval.py
+      - data/processed/identity_eval.parquet
+      - artifacts/word_tfidf_vectorizer.joblib
+      - artifacts/char_tfidf_vectorizer.joblib
+      - artifacts/toxicity_logistic_regression.joblib
+      - artifacts/model_metadata.json
+    params:
+      - data.text_column
+      - data.score_column
+      - data.label_column
+      - data.target_threshold
+      - data.identity_columns
+      - data.identity_threshold
+      - bias.min_subgroup_size
+      - subgroup_analysis
+    outs:
+      # Shared with the uncertainty (Students 2-3) and calibration (Student 4) analyses.
+      - data/processed/per_comment_predictions.parquet
+      - metrics/subgroup_errors.json:
+          cache: false
+      - metrics/subgroup_errors.csv:
+          cache: false
+      - plots/subgroup_analysis:
+          cache: false
+
+  error_patterns:
+    cmd: python src/error_patterns.py
+    deps:
+      - src/error_patterns.py
+      - data/processed/per_comment_predictions.parquet
+      - data/processed/identity_eval.parquet
+      - data/processed/train.csv
+      - metrics/subgroup_errors.json
+      - artifacts/word_tfidf_vectorizer.joblib
+      - artifacts/char_tfidf_vectorizer.joblib
+      - artifacts/toxicity_logistic_regression.joblib
+      - reviews/fp_review_labels.csv
+    params:
+      - data.text_column
+      - data.label_column
+      - data.target_threshold
+      - data.identity_columns
+      - error_patterns
+    outs:
+      # Comment text for the manual review; regenerated, never committed.
+      - data/processed/fp_review_sample.csv
+      - metrics/error_patterns.json:
+          cache: false
+      - plots/error_patterns:
+          cache: false
