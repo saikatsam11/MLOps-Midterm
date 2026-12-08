@@ -4,6 +4,8 @@ import pandas as pd
 import pytest
 
 from error_patterns import (
+    attach_labels,
+    review_summary,
     contains_term,
     false_positive_targets,
     identity_count_effect,
@@ -84,3 +86,24 @@ def test_review_sample_takes_only_group_false_positives():
     assert len(out) == 2
     assert set(out.id) <= {0, 1, 2}
     assert list(out.columns[-2:]) == ["category", "notes"]
+
+
+LABELS = pd.DataFrame({
+    "id": [1, 1, 2, 3],
+    "group": ["g", "h", "g", "g"],
+    "category": ["sarcasm", "doubtful_label", "identity_mention", ""],
+    "notes": ["a", "b", "c", ""],
+})
+
+
+def test_attach_labels_matches_id_and_group():
+    sample = pd.DataFrame({"id": [1, 1, 9], "group": ["g", "h", "g"], "category": "", "notes": ""})
+    out = attach_labels(sample, LABELS)
+    assert out.category.tolist() == ["sarcasm", "doubtful_label", ""]
+
+
+def test_review_summary_skips_unlabelled_rows():
+    out = review_summary(LABELS, ["sarcasm", "identity_mention"])
+    assert out["n_reviewed"] == 3
+    assert out["share_harmless"] == pytest.approx(2 / 3)
+    assert out["counts_by_group"]["g"] == {"doubtful_label": 0, "identity_mention": 1, "sarcasm": 1}

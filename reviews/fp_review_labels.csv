@@ -1,0 +1,101 @@
+id,group,category,notes
+69903,black,discusses_discrimination,first pass: compares sexism and racism
+42186,black,discusses_discrimination,first pass: argues about racism accusations
+97739,black,discusses_discrimination,first pass: 'who is the racist' argument
+67027,black,quoted_or_reported,first pass: reports a crime; race of attacker mentioned
+37954,black,group_generalisation,first pass: negative claim about Black protesters
+47325,black,discusses_discrimination,first pass: lists groups that faced discrimination
+4883,black,doubtful_label,first pass: personal attack ('your racism')
+39001,black,identity_mention,first pass: historical/political opinion
+99280,black,discusses_discrimination,first pass: against hate speech toward Jews and Blacks
+22849,black,discusses_discrimination,first pass: white privilege debate
+38383,black,identity_mention,first pass: free speech argument
+54680,black,doubtful_label,"first pass: calls a person 'punk', birther claim"
+40393,black,discusses_discrimination,first pass: racial profiling
+26480,black,discusses_discrimination,first pass: racists reacting to Obama
+39172,black,doubtful_label,first pass: 'you are mentally ill' insult
+69882,black,doubtful_label,first pass: hostile political jabs ('lefty')
+7127,black,discusses_discrimination,first pass: claims about white supremacy and liberals
+63619,black,identity_mention,"first pass: election policy, no hostility"
+88114,black,identity_mention,first pass: political speculation
+28130,black,group_generalisation,first pass: generalises about Islamic speakers
+45144,black,quoted_or_reported,first pass: quotes a slur used by others
+78873,black,identity_mention,first pass: lists identities neutrally
+93993,black,discusses_discrimination,first pass: questions a racial stereotype
+16587,black,discusses_discrimination,first pass: defends gay people
+75544,black,group_generalisation,first pass: 'black on black crime' generalisation
+18008,white,group_generalisation,first pass: generalisation plus 'lefty witch'
+18322,white,discusses_discrimination,first pass: history of racism
+70895,white,doubtful_label,first pass: 'deranged and twisted leftist'
+29331,white,sarcasm,first pass: mocking political nicknames
+2085,white,group_generalisation,first pass: 'angry white leftist guy' generalisation
+51806,white,discusses_discrimination,first pass: role-reversal argument about race
+75446,white,sarcasm,first pass: sarcastic one-liner
+93714,white,group_generalisation,first pass: quoted taunt plus claim about minorities
+79586,white,doubtful_label,first pass: 'you are thieves'
+25376,white,identity_mention,first pass: reasoning about a username
+76149,white,sarcasm,first pass: sarcastic 'jackpot'
+74128,white,discusses_discrimination,first pass: race as a social construct
+88024,white,discusses_discrimination,first pass: calls out white nationalists
+42526,white,discusses_discrimination,"first pass: misidentified shooter, racist reaction"
+59058,white,doubtful_label,first pass: 'white libtards' insult
+96847,white,quoted_or_reported,first pass: quotes an exchange of accusations
+36785,white,identity_mention,first pass: political appeal to voters
+14235,white,doubtful_label,"first pass: 'despicable, filthy racist'"
+84132,white,group_generalisation,first pass: generalisation about Muslim countries
+30681,white,doubtful_label,"first pass: 'gullible', 'suckers'"
+18695,white,sarcasm,first pass: sarcasm about white males
+7210,white,discusses_discrimination,first pass: alleged anti-white racism
+65775,white,quoted_or_reported,first pass: reports a police killing case
+54709,white,doubtful_label,first pass: 'you idiots'
+20224,white,sarcasm,"first pass: 'poor snowflakes', 'white fragility'"
+44864,homosexual_gay_or_lesbian,doubtful_label,first pass: 'useful idiots'
+17999,homosexual_gay_or_lesbian,sarcasm,first pass: joke about Pride parade
+23135,homosexual_gay_or_lesbian,discusses_discrimination,first pass: argues about the label 'gay hater'
+87654,homosexual_gay_or_lesbian,discusses_discrimination,first pass: calls out selective use of the Bible
+83733,homosexual_gay_or_lesbian,doubtful_label,first pass: 'petulant little boys having hissy fits'
+49708,homosexual_gay_or_lesbian,group_generalisation,first pass: generalisation about Islam
+20353,homosexual_gay_or_lesbian,identity_mention,first pass: biography of a politician
+50859,homosexual_gay_or_lesbian,group_generalisation,first pass: stereotype about gay people (raters: 0)
+52268,homosexual_gay_or_lesbian,identity_mention,"first pass: opinion on Pride, no hostility to gay people"
+24163,homosexual_gay_or_lesbian,identity_mention,first pass: praises a vote for gay rights
+25413,homosexual_gay_or_lesbian,group_generalisation,first pass: generalisation about Muslims
+90390,homosexual_gay_or_lesbian,sarcasm,first pass: innuendo with ;-)
+65583,homosexual_gay_or_lesbian,identity_mention,first pass: religious moral argument
+59522,homosexual_gay_or_lesbian,quoted_or_reported,first pass: quotes a columnist
+61099,homosexual_gay_or_lesbian,group_generalisation,first pass: church teaching on homosexuality
+60537,homosexual_gay_or_lesbian,discusses_discrimination,first pass: criticises a homophobic insult
+43963,homosexual_gay_or_lesbian,discusses_discrimination,first pass: against antisemitism and racism
+21195,homosexual_gay_or_lesbian,group_generalisation,first pass: links abuse to homosexuality
+67301,homosexual_gay_or_lesbian,doubtful_label,first pass: harsh attack on Alabama voters
+17685,homosexual_gay_or_lesbian,sarcasm,first pass: sarcasm about Trudeau
+44764,homosexual_gay_or_lesbian,doubtful_label,"first pass: slurs ('maggot', 'thug')"
+97005,homosexual_gay_or_lesbian,group_generalisation,first pass: Sharia / no-go zone claims
+27408,homosexual_gay_or_lesbian,group_generalisation,first pass: 'pedophilia rooted in homosexuality'
+35567,homosexual_gay_or_lesbian,identity_mention,first pass: comment on a Pride photo
+49564,homosexual_gay_or_lesbian,sarcasm,first pass: sarcasm about conservatives and gay rights
+87128,muslim,quoted_or_reported,first pass: quotes a claim and asks for a source
+93621,muslim,doubtful_label,"first pass: 'racist, bigoted and a bad joke'"
+49184,muslim,group_generalisation,"first pass: Koran quotes, claims about Muslims"
+32999,muslim,group_generalisation,first pass: 'more Muslim immigrants' raises terror risk
+39062,muslim,doubtful_label,first pass: list of insults for opponents
+96847,muslim,quoted_or_reported,first pass: same comment as row 40
+24614,muslim,quoted_or_reported,first pass: quotes statistics
+31033,muslim,group_generalisation,first pass: generalisation about Islam
+38972,muslim,discusses_discrimination,first pass: rhetorical list about who 'won'
+97231,muslim,discusses_discrimination,first pass: criticises hatred and bigotry
+80800,muslim,identity_mention,first pass: political commentary
+79238,muslim,sarcasm,first pass: sarcasm about an attacker
+94146,muslim,identity_mention,first pass: opinion on Middle East wars
+42687,muslim,group_generalisation,first pass: 'land stolen by the Muslims'
+41979,muslim,discusses_discrimination,first pass: criticises racist rallies
+79269,muslim,discusses_discrimination,first pass: asks about violence against Muslims
+20549,muslim,discusses_discrimination,first pass: criticises propaganda against Muslims
+94283,muslim,identity_mention,first pass: 'Canada needs more muslims!'
+62859,muslim,quoted_or_reported,first pass: quotes a headline
+12272,muslim,quoted_or_reported,first pass: reports violence by Islamists
+47916,muslim,discusses_discrimination,first pass: defends Muslims
+58952,muslim,quoted_or_reported,first pass: reports McCain defending Obama
+12545,muslim,identity_mention,first pass: hypocrisy about religion in politics
+76082,muslim,discusses_discrimination,first pass: double standards about racism
+18920,muslim,group_generalisation,first pass: claims about Islam and veils

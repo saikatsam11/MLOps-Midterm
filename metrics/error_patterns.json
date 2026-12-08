@@ -1013,5 +1013,57 @@
         "fpr": 0.11738261738261738
       }
     }
+  },
+  "manual_review": {
+    "n_reviewed": 100,
+    "harmless_categories": [
+      "identity_mention",
+      "discusses_discrimination",
+      "quoted_or_reported",
+      "sarcasm"
+    ],
+    "share_harmless": 0.65,
+    "share_by_category": {
+      "discusses_discrimination": 0.28,
+      "group_generalisation": 0.19,
+      "doubtful_label": 0.16,
+      "identity_mention": 0.16,
+      "quoted_or_reported": 0.11,
+      "sarcasm": 0.1
+    },
+    "counts_by_group": {
+      "black": {
+        "discusses_discrimination": 11,
+        "doubtful_label": 4,
+        "group_generalisation": 3,
+        "identity_mention": 5,
+        "quoted_or_reported": 2,
+        "sarcasm": 0
+      },
+      "homosexual_gay_or_lesbian": {
+        "discusses_discrimination": 4,
+        "doubtful_label": 4,
+        "group_generalisation": 7,
+        "identity_mention": 5,
+        "quoted_or_reported": 1,
+        "sarcasm": 4
+      },
+      "muslim": {
+        "discusses_discrimination": 7,
+        "doubtful_label": 2,
+        "group_generalisation": 5,
+        "identity_mention": 4,
+        "quoted_or_reported": 6,
+        "sarcasm": 1
+      },
+      "white": {
+        "discusses_discrimination": 6,
+        "doubtful_label": 6,
+        "group_generalisation": 4,
+        "identity_mention": 2,
+        "quoted_or_reported": 2,
+        "sarcasm": 5
+      }
+    }
   }
 }

@@ -230,7 +230,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out-dir", default=str(ROOT / "metrics"))
     p.add_argument("--predictions", default=str(ROOT / "data" / "processed" / "per_comment_predictions.parquet"))
-    p.add_argument("--plots-dir", default=str(ROOT / "plots"))
+    p.add_argument("--plots-dir", default=str(ROOT / "plots" / "subgroup_analysis"))
     p.add_argument("--no-plots", action="store_true")
     a = p.parse_args()
 

@@ -130,6 +130,11 @@ error_patterns:
   # Groups with the largest FPR gaps, used for the length plot and review sample.
   focus_groups: [black, white, homosexual_gay_or_lesbian, muslim]
   review_per_group: 25
+  # Categories in reviews/fp_review_labels.csv that mean "the comment is not
+  # toxic, the model was wrong". The other two are group_generalisation
+  # (contested negative claims about a group) and doubtful_label (insults the
+  # raters arguably should have called toxic).
+  review_harmless_categories: [identity_mention, discusses_discrimination, quoted_or_reported, sarcasm]
   seed: 42
   # Word-count bin edges (last bin is open-ended).
   length_edges: [0, 20, 40, 80, 150]

@@ -10,10 +10,11 @@ model, and looks for systematic misclassification patterns:
   3. label strictness        do the FPR gaps survive with the standard 0.5 label
                              and on comments no rater called toxic?
   4. identity count, length  when are false positives most likely?
-  5. review sample           false positives to read and categorise by hand
+  5. manual review           false positives read and categorised by hand
 
-Writes metrics/error_patterns.json, plots/*.png and
+Writes metrics/error_patterns.json, plots/error_patterns/*.png and
 data/processed/fp_review_sample.csv (contains comment text; not in git).
+Categories are kept in reviews/fp_review_labels.csv (ids only, no text).
 """
 from pathlib import Path
 import argparse
@@ -209,6 +210,27 @@ def review_sample(df, focus_groups, error_col, per_group, seed):
     return out.assign(category="", notes="")
 
 
+def attach_labels(sample, labels):
+    """Fill category/notes from the reviewed labels file (matched on id and group)."""
+    merged = sample.drop(columns=["category", "notes"]).merge(
+        labels[["id", "group", "category", "notes"]], on=["id", "group"], how="left"
+    )
+    return merged.fillna({"category": "", "notes": ""})
+
+
+def review_summary(labels, harmless):
+    """Share of reviewed false positives per category, overall and per group."""
+    labels = labels[labels.category.fillna("") != ""]
+    counts = labels.groupby(["group", "category"]).size().unstack(fill_value=0)
+    return {
+        "n_reviewed": int(len(labels)),
+        "harmless_categories": harmless,
+        "share_harmless": float(labels.category.isin(harmless).mean()) if len(labels) else float("nan"),
+        "share_by_category": {k: float(v) for k, v in labels.category.value_counts(normalize=True).items()},
+        "counts_by_group": {g: {c: int(n) for c, n in row.items()} for g, row in counts.iterrows()},
+    }
+
+
 # ------------------------------------------------------------------- plots
 
 LABEL = {"homosexual_gay_or_lesbian": "gay / lesbian", "psychiatric_or_mental_illness": "mental illness"}
@@ -313,7 +335,8 @@ def plot_count_and_length(count, length, length_labels, path):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out-dir", default=str(ROOT / "metrics"))
-    p.add_argument("--plots-dir", default=str(ROOT / "plots"))
+    p.add_argument("--plots-dir", default=str(ROOT / "plots" / "error_patterns"))
+    p.add_argument("--review-labels", default=str(ROOT / "reviews" / "fp_review_labels.csv"))
     a = p.parse_args()
 
     params = yaml.safe_load((ROOT / "params.yaml").read_text(encoding="utf-8"))
@@ -364,12 +387,19 @@ def main():
         "fpr_by_identity_count": count,
         "fpr_by_length": length,
     }
-    out_dir = Path(a.out_dir)
-    (out_dir / "error_patterns.json").write_text(json.dumps(_clean(result), indent=2), encoding="utf-8")
-
+    # Manual review: the sample (with comment text) is regenerated each run and
+    # stays out of git; the categories live in the text-free labels file.
     sample = review_sample(df, focus, error_col, int(cfg["review_per_group"]), int(cfg["seed"]))
+    labels_path = Path(a.review_labels)
+    if labels_path.exists():
+        labels = pd.read_csv(labels_path, encoding="utf-8")
+        sample = attach_labels(sample, labels)
+        result["manual_review"] = review_summary(labels, cfg["review_harmless_categories"])
     sample_path = ROOT / "data" / "processed" / "fp_review_sample.csv"
     sample.to_csv(sample_path, index=False, encoding="utf-8")
+
+    out_dir = Path(a.out_dir)
+    (out_dir / "error_patterns.json").write_text(json.dumps(_clean(result), indent=2), encoding="utf-8")
 
     plots = Path(a.plots_dir)
     plots.mkdir(parents=True, exist_ok=True)
@@ -412,6 +442,12 @@ def main():
     print("FPR by length:")
     for name, rows in length.items():
         print(f"  {name:<14}", {k: round(v["fpr"], 3) for k, v in rows.items()})
+    review = result.get("manual_review")
+    if review:
+        print(f"\nManual review of {review['n_reviewed']} false positives "
+              f"(harmless: {review['share_harmless']:.0%})")
+        for cat, share in review["share_by_category"].items():
+            print(f"  {cat:<26}{share:>6.0%}")
 
 
 if __name__ == "__main__":
