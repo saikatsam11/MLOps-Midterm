@@ -4,6 +4,11 @@ This project builds, evaluates, versions, serves, monitors, and deploys a binary
 
 Repository: <https://github.com/saikatsam11/MLOps-Midterm>
 
+Step-by-step guides:
+
+- [README_TRAINING.md](README_TRAINING.md): model training, MLflow, Jenkins and the fairness gate
+- [README_SUBGROUP_ANALYSIS.md](README_SUBGROUP_ANALYSIS.md): bias and subgroup analysis (Group 5, Student 1)
+
 > Content warning: The dataset and model can contain or predict abusive and offensive language. Use the project only for educational and research purposes.
 
 ---

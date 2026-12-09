@@ -88,8 +88,11 @@ repository root.
 dvc repro
 ```
 
-This runs four stages: `prepare` > `train` > `evaluate` > `bias_eval`.
-The last lines printed should be:
+This runs the four training stages: `prepare` > `train` > `evaluate` > `bias_eval`.
+It also runs two analysis stages, `subgroup_analysis` and `error_patterns`
+(about 3 more minutes; see [README_SUBGROUP_ANALYSIS.md](README_SUBGROUP_ANALYSIS.md)).
+To run only the training stages, use `dvc repro bias_eval`.
+The `bias_eval` stage ends with:
 
 ```
 Overall AUC: 0.9047
@@ -108,7 +111,7 @@ model, so they need this step first).
 python -m pytest -q tests
 ```
 
-You should see `40 passed`.
+You should see `61 passed`.
 
 ---
 

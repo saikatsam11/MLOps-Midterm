@@ -290,3 +290,272 @@ stages:
       hash: md5
       md5: 95bd008a8576e3227d38dc3b90da579b
       size: 2633
+  subgroup_analysis:
+    cmd: python src/subgroup_analysis.py
+    deps:
+    - path: artifacts/char_tfidf_vectorizer.joblib
+      hash: md5
+      md5: ba3c3a06aa52023a619386ef87a63b72
+      size: 3052958
+    - path: artifacts/model_metadata.json
+      hash: md5
+      md5: 36364a1fa37bf9ff5c0216acade44b38
+      size: 1451
+    - path: artifacts/toxicity_logistic_regression.joblib
+      hash: md5
+      md5: 1a453975d5d565ad684e70be177192c1
+      size: 2400891
+    - path: artifacts/word_tfidf_vectorizer.joblib
+      hash: md5
+      md5: 2c04c1393c3450fdbf3b99ef91c54a29
+      size: 7238722
+    - path: data/processed/identity_eval.parquet
+      hash: md5
+      md5: 28a7dc3260446cb9190ab3686220cbd6
+      size: 24146473
+    - path: src/bias_eval.py
+      hash: md5
+      md5: 6e3d7eb7e223d9f93f418ff81a2d314e
+      size: 5589
+    - path: src/subgroup_analysis.py
+      hash: md5
+      md5: 107ce201d5c92b55c4f3c65aa569eeae
+      size: 13793
+    - path: src/subgroup_plots.py
+      hash: md5
+      md5: 8242cbbf2918678325e5a0e96a632768
+      size: 5004
+    - path: src/subgroup_stats.py
+      hash: md5
+      md5: 8a93060027714e60131f3c05b6d97006
+      size: 5651
+    params:
+      params.yaml:
+        bias.min_subgroup_size: 500
+        data.identity_columns:
+        - asian
+        - atheist
+        - bisexual
+        - black
+        - buddhist
+        - christian
+        - female
+        - heterosexual
+        - hindu
+        - homosexual_gay_or_lesbian
+        - intellectual_or_learning_disability
+        - jewish
+        - latino
+        - male
+        - muslim
+        - other_disability
+        - other_gender
+        - other_race_or_ethnicity
+        - other_religion
+        - other_sexual_orientation
+        - physical_disability
+        - psychiatric_or_mental_illness
+        - transgender
+        - white
+        data.identity_threshold: 0.5
+        data.label_column: toxic
+        data.score_column: target
+        data.target_threshold: 0.6
+        data.text_column: comment_text
+        subgroup_analysis:
+          thresholds:
+          - 0.5
+          use_best_f1_threshold: true
+          bootstrap_resamples: 1000
+          confidence: 0.95
+          seed: 42
+          alpha: 0.05
+    outs:
+    - path: data/processed/per_comment_predictions.parquet
+      hash: md5
+      md5: c1a026f8f703578530d8f16b2a058ad1
+      size: 2882446
+    - path: metrics/subgroup_errors.csv
+      hash: md5
+      md5: be7771ea02dea50bdeae3c7a9e6f61ce
+      size: 7622
+    - path: metrics/subgroup_errors.json
+      hash: md5
+      md5: 2b3c6e9989258c54ca3d54e28be6ad8c
+      size: 91731
+    - path: plots/subgroup_analysis
+      hash: md5
+      md5: 1c5ca69886a5347b357d43e038f50ebe.dir
+      size: 313528
+      nfiles: 4
+  error_patterns:
+    cmd: python src/error_patterns.py
+    deps:
+    - path: artifacts/char_tfidf_vectorizer.joblib
+      hash: md5
+      md5: ba3c3a06aa52023a619386ef87a63b72
+      size: 3052958
+    - path: artifacts/toxicity_logistic_regression.joblib
+      hash: md5
+      md5: 1a453975d5d565ad684e70be177192c1
+      size: 2400891
+    - path: artifacts/word_tfidf_vectorizer.joblib
+      hash: md5
+      md5: 2c04c1393c3450fdbf3b99ef91c54a29
+      size: 7238722
+    - path: data/processed/identity_eval.parquet
+      hash: md5
+      md5: 28a7dc3260446cb9190ab3686220cbd6
+      size: 24146473
+    - path: data/processed/per_comment_predictions.parquet
+      hash: md5
+      md5: c1a026f8f703578530d8f16b2a058ad1
+      size: 2882446
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 61d0212a5a9ce258086d767a39fdbf2d
+      size: 48825997
+    - path: metrics/subgroup_errors.json
+      hash: md5
+      md5: 2b3c6e9989258c54ca3d54e28be6ad8c
+      size: 91731
+    - path: reviews/fp_review_labels.csv
+      hash: md5
+      md5: 1322aa4a7477ed1e466ab333620e6c1b
+      size: 7930
+    - path: src/error_patterns.py
+      hash: md5
+      md5: 21617a3bfc5ec73e91e87fc397f357c7
+      size: 21177
+    params:
+      params.yaml:
+        data.identity_columns:
+        - asian
+        - atheist
+        - bisexual
+        - black
+        - buddhist
+        - christian
+        - female
+        - heterosexual
+        - hindu
+        - homosexual_gay_or_lesbian
+        - intellectual_or_learning_disability
+        - jewish
+        - latino
+        - male
+        - muslim
+        - other_disability
+        - other_gender
+        - other_race_or_ethnicity
+        - other_religion
+        - other_sexual_orientation
+        - physical_disability
+        - psychiatric_or_mental_illness
+        - transgender
+        - white
+        data.label_column: toxic
+        data.target_threshold: 0.6
+        data.text_column: comment_text
+        error_patterns:
+          threshold: 0.5
+          focus_groups:
+          - black
+          - white
+          - homosexual_gay_or_lesbian
+          - muslim
+          review_per_group: 25
+          review_harmless_categories:
+          - identity_mention
+          - discusses_discrimination
+          - quoted_or_reported
+          - sarcasm
+          seed: 42
+          length_edges:
+          - 0
+          - 20
+          - 40
+          - 80
+          - 150
+          weight_terms:
+          - black
+          - blacks
+          - white
+          - whites
+          - asian
+          - latino
+          - hispanic
+          - mexican
+          - gay
+          - gays
+          - lesbian
+          - homosexual
+          - transgender
+          - trans
+          - muslim
+          - muslims
+          - islam
+          - jew
+          - jews
+          - jewish
+          - christian
+          - christians
+          - catholic
+          - women
+          - female
+          - men
+          - male
+          - mentally
+          - psychiatric
+          - atheist
+          control_terms:
+          - tall
+          - young
+          - american
+          - canadian
+          - local
+          swap_terms:
+          - black
+          - white
+          - asian
+          - latino
+          - gay
+          - lesbian
+          - homosexual
+          - straight
+          - transgender
+          - muslim
+          - jewish
+          - christian
+          - catholic
+          - atheist
+          - female
+          - male
+          - mentally ill
+          templates:
+          - I am {}.
+          - I am a {} person.
+          - My best friend is {}.
+          - '{} people are just like everyone else.'
+          - We welcomed our new {} neighbours.
+          - My doctor is {} and very kind.
+          - She is a {} woman who loves gardening.
+          - He is a {} man who teaches math.
+          - Being {} is nothing to be ashamed of.
+          - There are many {} students at my school.
+          - The {} community organised a charity event.
+          - I had lunch with a {} colleague today.
+    outs:
+    - path: data/processed/fp_review_sample.csv
+      hash: md5
+      md5: 348e3c3099676d148e2a22d8927ad9f0
+      size: 56695
+    - path: metrics/error_patterns.json
+      hash: md5
+      md5: a1aa47048b03986228829aec47dc57ff
+      size: 34534
+    - path: plots/error_patterns
+      hash: md5
+      md5: 236509b3ad298ad4cc876d9f6d26c6aa.dir
+      size: 272626
+      nfiles: 4

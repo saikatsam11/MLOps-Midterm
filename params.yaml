@@ -110,6 +110,60 @@ gate:
   subgroup_auc_tolerance: 0.01
   bpsn_auc_tolerance: 0.01
 
+subgroup_analysis:
+  # src/subgroup_analysis.py: error rates per identity group on the
+  # identity hold-out. Groups smaller than bias.min_subgroup_size are skipped.
+  thresholds: [0.5]
+  # Also report at the validation best-F1 threshold (artifacts/model_metadata.json).
+  use_best_f1_threshold: true
+  # Percentile bootstrap over the whole hold-out (0 = skip CIs and plots).
+  bootstrap_resamples: 1000
+  confidence: 0.95
+  seed: 42
+  # Group vs background FPR/FNR: two-proportion z-test, Holm-corrected.
+  alpha: 0.05
+
+error_patterns:
+  # src/error_patterns.py: why errors differ by group. Reads the outputs of
+  # subgroup_analysis.py; all analyses use this decision threshold.
+  threshold: 0.5
+  # Groups with the largest FPR gaps, used for the length plot and review sample.
+  focus_groups: [black, white, homosexual_gay_or_lesbian, muslim]
+  review_per_group: 25
+  # Categories in reviews/fp_review_labels.csv that mean "the comment is not
+  # toxic, the model was wrong". The other two are group_generalisation
+  # (contested negative claims about a group) and doubtful_label (insults the
+  # raters arguably should have called toxic).
+  review_harmless_categories: [identity_mention, discusses_discrimination, quoted_or_reported, sarcasm]
+  seed: 42
+  # Word-count bin edges (last bin is open-ended).
+  length_edges: [0, 20, 40, 80, 150]
+  # Identity words whose learned weight and training toxic rate are reported.
+  weight_terms: [black, blacks, white, whites, asian, latino, hispanic, mexican,
+                 gay, gays, lesbian, homosexual, transgender, trans,
+                 muslim, muslims, islam, jew, jews, jewish, christian, christians, catholic,
+                 women, female, men, male, mentally, psychiatric, atheist]
+  # Neutral words that serve as a baseline in both analyses.
+  control_terms: [tall, young, american, canadian, local]
+  # Identity swap (Dixon et al., 2018): every template is non-toxic and
+  # takes an adjective, so only the identity word changes.
+  swap_terms: [black, white, asian, latino, gay, lesbian, homosexual, straight,
+               transgender, muslim, jewish, christian, catholic, atheist,
+               female, male, mentally ill]
+  templates:
+    - "I am {}."
+    - "I am a {} person."
+    - "My best friend is {}."
+    - "{} people are just like everyone else."
+    - "We welcomed our new {} neighbours."
+    - "My doctor is {} and very kind."
+    - "She is a {} woman who loves gardening."
+    - "He is a {} man who teaches math."
+    - "Being {} is nothing to be ashamed of."
+    - "There are many {} students at my school."
+    - "The {} community organised a charity event."
+    - "I had lunch with a {} colleague today."
+
 tuning:
   # Grid for src/tune.py. Trials train on a subsample and are ranked by
   # validation ROC-AUC; bias metrics are logged for comparison only.

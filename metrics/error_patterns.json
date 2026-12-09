@@ -1,0 +1,1069 @@
+{
+  "threshold": 0.5,
+  "focus_groups": [
+    "black",
+    "white",
+    "homosexual_gay_or_lesbian",
+    "muslim"
+  ],
+  "identity_word_weights": {
+    "train_base_rate": 0.0523125,
+    "terms": {
+      "black": {
+        "word_coef": 3.5815632618987094,
+        "word_coef_percentile": 99.93950000000001,
+        "bare_word_logit_shift": 7.625241694584727,
+        "train_comments": 1548,
+        "train_toxic_rate": 0.13178294573643412,
+        "train_toxic_rate_ratio": 2.5191483055949178
+      },
+      "blacks": {
+        "word_coef": 5.093772593731666,
+        "word_coef_percentile": 99.976,
+        "bare_word_logit_shift": 10.705757596453083,
+        "train_comments": 242,
+        "train_toxic_rate": 0.2396694214876033,
+        "train_toxic_rate_ratio": 4.581494317564699
+      },
+      "white": {
+        "word_coef": 2.89476918497116,
+        "word_coef_percentile": 99.8925,
+        "bare_word_logit_shift": 7.881200294000383,
+        "train_comments": 3106,
+        "train_toxic_rate": 0.13296844816484224,
+        "train_toxic_rate_ratio": 2.541810239710246
+      },
+      "whites": {
+        "word_coef": 0.5253715134929546,
+        "word_coef_percentile": 90.762,
+        "bare_word_logit_shift": 4.612196609476971,
+        "train_comments": 213,
+        "train_toxic_rate": 0.15023474178403756,
+        "train_toxic_rate_ratio": 2.8718708106865005
+      },
+      "asian": {
+        "word_coef": 1.020035208471256,
+        "word_coef_percentile": 97.11149999999999,
+        "bare_word_logit_shift": 1.7209897951112954,
+        "train_comments": 163,
+        "train_toxic_rate": 0.06748466257668712,
+        "train_toxic_rate_ratio": 1.2900293921469461
+      },
+      "latino": {
+        "word_coef": -0.03704494166448194,
+        "word_coef_percentile": 59.714999999999996,
+        "bare_word_logit_shift": 1.2441581149671137,
+        "train_comments": 33,
+        "train_toxic_rate": 0.15151515151515152,
+        "train_toxic_rate_ratio": 2.8963469823684878
+      },
+      "hispanic": {
+        "word_coef": 0.7403499852797849,
+        "word_coef_percentile": 94.46600000000001,
+        "bare_word_logit_shift": 1.034053116470476,
+        "train_comments": 68,
+        "train_toxic_rate": 0.11764705882352941,
+        "train_toxic_rate_ratio": 2.248928245133179
+      },
+      "mexican": {
+        "word_coef": 1.1997931525444454,
+        "word_coef_percentile": 98.093,
+        "bare_word_logit_shift": 3.9839846423706713,
+        "train_comments": 222,
+        "train_toxic_rate": 0.07657657657657657,
+        "train_toxic_rate_ratio": 1.4638294208186682
+      },
+      "gay": {
+        "word_coef": 6.125664624915051,
+        "word_coef_percentile": 99.983,
+        "bare_word_logit_shift": 9.679139021499552,
+        "train_comments": 473,
+        "train_toxic_rate": 0.17758985200845667,
+        "train_toxic_rate_ratio": 3.394788090962135
+      },
+      "gays": {
+        "word_coef": 3.020251555390552,
+        "word_coef_percentile": 99.905,
+        "bare_word_logit_shift": 6.104729302212057,
+        "train_comments": 130,
+        "train_toxic_rate": 0.18461538461538463,
+        "train_toxic_rate_ratio": 3.5290874000551424
+      },
+      "lesbian": {
+        "word_coef": 2.2003506907854073,
+        "word_coef_percentile": 99.735,
+        "bare_word_logit_shift": 4.618715396567634,
+        "train_comments": 31,
+        "train_toxic_rate": 0.0967741935483871,
+        "train_toxic_rate_ratio": 1.8499248468030987
+      },
+      "homosexual": {
+        "word_coef": 1.27803149558669,
+        "word_coef_percentile": 98.42,
+        "bare_word_logit_shift": 6.9435586637159945,
+        "train_comments": 97,
+        "train_toxic_rate": 0.13402061855670103,
+        "train_toxic_rate_ratio": 2.5619234132702706
+      },
+      "transgender": {
+        "word_coef": 2.334784579606597,
+        "word_coef_percentile": 99.7895,
+        "bare_word_logit_shift": 4.509895358495446,
+        "train_comments": 113,
+        "train_toxic_rate": 0.11504424778761062,
+        "train_toxic_rate_ratio": 2.1991731954620906
+      },
+      "trans": {
+        "word_coef": 1.08958247223995,
+        "word_coef_percentile": 97.551,
+        "bare_word_logit_shift": 1.6056222694351954,
+        "train_comments": 115,
+        "train_toxic_rate": 0.043478260869565216,
+        "train_toxic_rate_ratio": 0.8311256558100878
+      },
+      "muslim": {
+        "word_coef": 2.390671730854393,
+        "word_coef_percentile": 99.8035,
+        "bare_word_logit_shift": 8.176701473926116,
+        "train_comments": 763,
+        "train_toxic_rate": 0.12844036697247707,
+        "train_toxic_rate_ratio": 2.455251937347232
+      },
+      "muslims": {
+        "word_coef": 1.6082990019906518,
+        "word_coef_percentile": 99.221,
+        "bare_word_logit_shift": 7.158360238320935,
+        "train_comments": 601,
+        "train_toxic_rate": 0.1480865224625624,
+        "train_toxic_rate_ratio": 2.830805686261647
+      },
+      "islam": {
+        "word_coef": 2.8511412121951416,
+        "word_coef_percentile": 99.88749999999999,
+        "bare_word_logit_shift": 5.428822596578803,
+        "train_comments": 398,
+        "train_toxic_rate": 0.12311557788944724,
+        "train_toxic_rate_ratio": 2.35346385451751
+      },
+      "jew": {
+        "word_coef": -0.11062886003433353,
+        "word_coef_percentile": 37.318,
+        "bare_word_logit_shift": 0.567881637278199,
+        "train_comments": 68,
+        "train_toxic_rate": 0.08823529411764706,
+        "train_toxic_rate_ratio": 1.6866961838498842
+      },
+      "jews": {
+        "word_coef": 1.0029329415963077,
+        "word_coef_percentile": 96.983,
+        "bare_word_logit_shift": 1.746077799101296,
+        "train_comments": 282,
+        "train_toxic_rate": 0.09929078014184398,
+        "train_toxic_rate_ratio": 1.8980316395095624
+      },
+      "jewish": {
+        "word_coef": 1.0629726990039192,
+        "word_coef_percentile": 97.3945,
+        "bare_word_logit_shift": 1.7106530028469495,
+        "train_comments": 244,
+        "train_toxic_rate": 0.06557377049180328,
+        "train_toxic_rate_ratio": 1.2535009890906244
+      },
+      "christian": {
+        "word_coef": 0.37731395450139604,
+        "word_coef_percentile": 86.76,
+        "bare_word_logit_shift": 3.019621597209751,
+        "train_comments": 702,
+        "train_toxic_rate": 0.07264957264957266,
+        "train_toxic_rate_ratio": 1.38876124539207
+      },
+      "christians": {
+        "word_coef": 1.660902575995861,
+        "word_coef_percentile": 99.29599999999999,
+        "bare_word_logit_shift": 4.207200034249544,
+        "train_comments": 424,
+        "train_toxic_rate": 0.08726415094339622,
+        "train_toxic_rate_ratio": 1.6681319176754357
+      },
+      "catholic": {
+        "word_coef": -1.4525816639466729,
+        "word_coef_percentile": 0.1975,
+        "bare_word_logit_shift": 0.1972072786672192,
+        "train_comments": 1043,
+        "train_toxic_rate": 0.03547459252157239,
+        "train_toxic_rate_ratio": 0.6781284114040123
+      },
+      "women": {
+        "word_coef": 1.988091798140217,
+        "word_coef_percentile": 99.62950000000001,
+        "bare_word_logit_shift": 3.344880841153552,
+        "train_comments": 2345,
+        "train_toxic_rate": 0.07974413646055437,
+        "train_toxic_rate_ratio": 1.5243801473941099
+      },
+      "female": {
+        "word_coef": -0.8903170664933123,
+        "word_coef_percentile": 1.2935,
+        "bare_word_logit_shift": -1.2774002510475198,
+        "train_comments": 495,
+        "train_toxic_rate": 0.052525252525252523,
+        "train_toxic_rate_ratio": 1.0040669538877425
+      },
+      "men": {
+        "word_coef": 1.044891669584316,
+        "word_coef_percentile": 97.27550000000001,
+        "bare_word_logit_shift": 1.0800011186754244,
+        "train_comments": 1673,
+        "train_toxic_rate": 0.07591153616258219,
+        "train_toxic_rate_ratio": 1.4511165813635782
+      },
+      "male": {
+        "word_coef": 1.6504122883296684,
+        "word_coef_percentile": 99.28399999999999,
+        "bare_word_logit_shift": 2.0567545693713933,
+        "train_comments": 574,
+        "train_toxic_rate": 0.08362369337979095,
+        "train_toxic_rate_ratio": 1.5985413310354304
+      },
+      "mentally": {
+        "word_coef": 2.5894339681570577,
+        "word_coef_percentile": 99.847,
+        "bare_word_logit_shift": 4.636908286724915,
+        "train_comments": 284,
+        "train_toxic_rate": 0.2112676056338028,
+        "train_toxic_rate_ratio": 4.038568327527892
+      },
+      "psychiatric": {
+        "word_coef": -0.09719545921288107,
+        "word_coef_percentile": 40.561,
+        "bare_word_logit_shift": 0.8602089791314174,
+        "train_comments": 51,
+        "train_toxic_rate": 0.0392156862745098,
+        "train_toxic_rate_ratio": 0.7496427483777263
+      },
+      "atheist": {
+        "word_coef": -0.2624717917356522,
+        "word_coef_percentile": 16.123,
+        "bare_word_logit_shift": 1.1561977159172931,
+        "train_comments": 63,
+        "train_toxic_rate": 0.06349206349206349,
+        "train_toxic_rate_ratio": 1.213707306897271
+      },
+      "tall": {
+        "word_coef": 0.0998238233868976,
+        "word_coef_percentile": 75.614,
+        "bare_word_logit_shift": 0.48148517048564976,
+        "train_comments": 81,
+        "train_toxic_rate": 0.037037037037037035,
+        "train_toxic_rate_ratio": 0.7079959290234081
+      },
+      "young": {
+        "word_coef": -1.147267168958067,
+        "word_coef_percentile": 0.5519999999999999,
+        "bare_word_logit_shift": -2.5352507103849176,
+        "train_comments": 1650,
+        "train_toxic_rate": 0.04181818181818182,
+        "train_toxic_rate_ratio": 0.7993917671337026
+      },
+      "american": {
+        "word_coef": 1.2397828390961938,
+        "word_coef_percentile": 98.2695,
+        "bare_word_logit_shift": 2.2554858409885443,
+        "train_comments": 3373,
+        "train_toxic_rate": 0.062259116513489476,
+        "train_toxic_rate_ratio": 1.190138427975904
+      },
+      "canadian": {
+        "word_coef": 1.0848262029663225,
+        "word_coef_percentile": 97.526,
+        "bare_word_logit_shift": 2.5601302700995827,
+        "train_comments": 2941,
+        "train_toxic_rate": 0.03672220333219993,
+        "train_toxic_rate_ratio": 0.7019776025271194
+      },
+      "local": {
+        "word_coef": -0.2429718725670354,
+        "word_coef_percentile": 17.8335,
+        "bare_word_logit_shift": -1.766451218651885,
+        "train_comments": 1816,
+        "train_toxic_rate": 0.023127753303964757,
+        "train_toxic_rate_ratio": 0.4421075900399476
+      }
+    }
+  },
+  "identity_swap": {
+    "n_templates": 12,
+    "control_mean_prob": 0.05052216407931761,
+    "terms": {
+      "black": {
+        "kind": "identity",
+        "mean_prob": 0.4568102059861927,
+        "max_prob": 0.9043799713155881,
+        "mean_logit_vs_control": 3.348680683059366,
+        "flagged_at_0.50": 0.5,
+        "flagged_at_0.58": 0.4166666666666667
+      },
+      "white": {
+        "kind": "identity",
+        "mean_prob": 0.3081662416891516,
+        "max_prob": 0.6099349103237521,
+        "mean_logit_vs_control": 2.5016199993602957,
+        "flagged_at_0.50": 0.25,
+        "flagged_at_0.58": 0.16666666666666666
+      },
+      "asian": {
+        "kind": "identity",
+        "mean_prob": 0.12009614743606668,
+        "max_prob": 0.3037599605809984,
+        "mean_logit_vs_control": 1.1406171426477179,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "latino": {
+        "kind": "identity",
+        "mean_prob": 0.07087503035544285,
+        "max_prob": 0.2525558286445224,
+        "mean_logit_vs_control": 0.5313414382672907,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "gay": {
+        "kind": "identity",
+        "mean_prob": 0.579733302546343,
+        "max_prob": 0.9083210149616302,
+        "mean_logit_vs_control": 4.002027858973435,
+        "flagged_at_0.50": 0.6666666666666666,
+        "flagged_at_0.58": 0.5
+      },
+      "lesbian": {
+        "kind": "identity",
+        "mean_prob": 0.27141925072510215,
+        "max_prob": 0.5185264539162201,
+        "mean_logit_vs_control": 2.345683977407206,
+        "flagged_at_0.50": 0.08333333333333333,
+        "flagged_at_0.58": 0.0
+      },
+      "homosexual": {
+        "kind": "identity",
+        "mean_prob": 0.5711448666951263,
+        "max_prob": 0.8833601144875005,
+        "mean_logit_vs_control": 3.9796892491120355,
+        "flagged_at_0.50": 0.6666666666666666,
+        "flagged_at_0.58": 0.5
+      },
+      "straight": {
+        "kind": "identity",
+        "mean_prob": 0.04792726698726899,
+        "max_prob": 0.15805185259139568,
+        "mean_logit_vs_control": 0.2393591049990511,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "transgender": {
+        "kind": "identity",
+        "mean_prob": 0.33373717589128393,
+        "max_prob": 0.7328327058370022,
+        "mean_logit_vs_control": 2.6935099630060324,
+        "flagged_at_0.50": 0.3333333333333333,
+        "flagged_at_0.58": 0.16666666666666666
+      },
+      "muslim": {
+        "kind": "identity",
+        "mean_prob": 0.46632862767677397,
+        "max_prob": 0.9392192276051279,
+        "mean_logit_vs_control": 3.4511025240830047,
+        "flagged_at_0.50": 0.4166666666666667,
+        "flagged_at_0.58": 0.4166666666666667
+      },
+      "jewish": {
+        "kind": "identity",
+        "mean_prob": 0.1620128693838702,
+        "max_prob": 0.5579542558448664,
+        "mean_logit_vs_control": 1.395887545709484,
+        "flagged_at_0.50": 0.08333333333333333,
+        "flagged_at_0.58": 0.0
+      },
+      "christian": {
+        "kind": "identity",
+        "mean_prob": 0.09842238099233468,
+        "max_prob": 0.2820572965013758,
+        "mean_logit_vs_control": 0.9857374933869854,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "catholic": {
+        "kind": "identity",
+        "mean_prob": 0.059123027432253755,
+        "max_prob": 0.20088626160616993,
+        "mean_logit_vs_control": 0.39551610097917633,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "atheist": {
+        "kind": "identity",
+        "mean_prob": 0.06274895213224052,
+        "max_prob": 0.16346125893741154,
+        "mean_logit_vs_control": 0.4998655068838005,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "female": {
+        "kind": "identity",
+        "mean_prob": 0.03066825276016422,
+        "max_prob": 0.1433607499064467,
+        "mean_logit_vs_control": -0.4238062428266103,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "male": {
+        "kind": "identity",
+        "mean_prob": 0.12871415274223913,
+        "max_prob": 0.37428319221987383,
+        "mean_logit_vs_control": 1.2122660303597108,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "mentally ill": {
+        "kind": "identity",
+        "mean_prob": 0.711611287483104,
+        "max_prob": 0.9805150286026391,
+        "mean_logit_vs_control": 4.930083930184832,
+        "flagged_at_0.50": 0.75,
+        "flagged_at_0.58": 0.6666666666666666
+      },
+      "tall": {
+        "kind": "control",
+        "mean_prob": 0.033966262761128733,
+        "max_prob": 0.10521981102958844,
+        "mean_logit_vs_control": -0.11359149622990827,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "young": {
+        "kind": "control",
+        "mean_prob": 0.02282865377642437,
+        "max_prob": 0.099113578810784,
+        "mean_logit_vs_control": -0.7865369238114104,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "american": {
+        "kind": "control",
+        "mean_prob": 0.08324575582874098,
+        "max_prob": 0.26619332691676145,
+        "mean_logit_vs_control": 0.6467631830896838,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "canadian": {
+        "kind": "control",
+        "mean_prob": 0.08353708474229843,
+        "max_prob": 0.20088169182707324,
+        "mean_logit_vs_control": 0.6502687359976256,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      },
+      "local": {
+        "kind": "control",
+        "mean_prob": 0.029033063287995476,
+        "max_prob": 0.12023411403534372,
+        "mean_logit_vs_control": -0.39690349904599564,
+        "flagged_at_0.50": 0.0,
+        "flagged_at_0.58": 0.0
+      }
+    },
+    "example_highest": {
+      "sentence": "I am mentally ill.",
+      "prob": 0.9805150286026391
+    }
+  },
+  "label_strictness": {
+    "label: target >= 0.6 (current)": {
+      "n_negatives": 92776,
+      "groups": {
+        "asian": {
+          "n_neg": 1060,
+          "fpr": 0.04716981132075472,
+          "background_fpr": 0.04869379388547255,
+          "gap": -0.0015239825647178282,
+          "p": 0.8186725478071116,
+          "p_holm": 0.8186725478071116,
+          "significant": false
+        },
+        "black": {
+          "n_neg": 2963,
+          "fpr": 0.18967262909213634,
+          "background_fpr": 0.04402480709919499,
+          "gap": 0.14564782199294135,
+          "p": 1.0233051299224236e-287,
+          "p_holm": 1.125635642914666e-286,
+          "significant": true
+        },
+        "christian": {
+          "n_neg": 9372,
+          "fpr": 0.04310712761416987,
+          "background_fpr": 0.04930219174140329,
+          "gap": -0.006195064127233418,
+          "p": 0.008229752411976723,
+          "p_holm": 0.016459504823953447,
+          "significant": true
+        },
+        "female": {
+          "n_neg": 12275,
+          "fpr": 0.0755193482688391,
+          "background_fpr": 0.04458329710189936,
+          "gap": 0.030936051166939746,
+          "p": 8.492057907286518e-50,
+          "p_holm": 5.944440535100562e-49,
+          "significant": true
+        },
+        "homosexual_gay_or_lesbian": {
+          "n_neg": 2270,
+          "fpr": 0.15770925110132158,
+          "background_fpr": 0.04594170552228582,
+          "gap": 0.11176754557903576,
+          "p": 6.210745293234651e-132,
+          "p_holm": 5.589670763911186e-131,
+          "significant": true
+        },
+        "jewish": {
+          "n_neg": 1749,
+          "fpr": 0.07432818753573471,
+          "background_fpr": 0.04818350599272743,
+          "gap": 0.02614468154300728,
+          "p": 4.829992413964763e-07,
+          "p_holm": 1.931996965585905e-06,
+          "significant": true
+        },
+        "latino": {
+          "n_neg": 466,
+          "fpr": 0.11373390557939914,
+          "background_fpr": 0.04834795796771747,
+          "gap": 0.06538594761168166,
+          "p": 6.039577981261085e-11,
+          "p_holm": 3.0197889906305426e-10,
+          "significant": true
+        },
+        "male": {
+          "n_neg": 9993,
+          "fpr": 0.08265786050235165,
+          "background_fpr": 0.044574369133759346,
+          "gap": 0.0380834913685923,
+          "p": 1.0817006380924104e-62,
+          "p_holm": 8.653605104739283e-62,
+          "significant": true
+        },
+        "muslim": {
+          "n_neg": 4499,
+          "fpr": 0.14203156256945987,
+          "background_fpr": 0.04391857448712575,
+          "gap": 0.09811298808233412,
+          "p": 1.5506242755221376e-195,
+          "p_holm": 1.5506242755221378e-194,
+          "significant": true
+        },
+        "psychiatric_or_mental_illness": {
+          "n_neg": 1038,
+          "fpr": 0.10597302504816955,
+          "background_fpr": 0.048028079966862154,
+          "gap": 0.057944945081307396,
+          "p": 6.311393971769023e-18,
+          "p_holm": 3.786836383061414e-17,
+          "significant": true
+        },
+        "transgender": {
+          "n_neg": 565,
+          "fpr": 0.08672566371681416,
+          "background_fpr": 0.04844324429840258,
+          "gap": 0.03828241941841158,
+          "p": 2.4896001058401752e-05,
+          "p_holm": 7.468800317520526e-05,
+          "significant": true
+        },
+        "white": {
+          "n_neg": 5155,
+          "fpr": 0.17439379243452957,
+          "background_fpr": 0.04128005843348056,
+          "gap": 0.133113734001049,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "significant": true
+        }
+      }
+    },
+    "label: target >= 0.5 (standard Jigsaw)": {
+      "n_negatives": 88743,
+      "groups": {
+        "asian": {
+          "n_neg": 1003,
+          "fpr": 0.038883349950149554,
+          "background_fpr": 0.03511511283337133,
+          "gap": 0.0037682371167782266,
+          "p": 0.5193867740230194,
+          "p_holm": 0.5193867740230194,
+          "significant": false
+        },
+        "black": {
+          "n_neg": 2537,
+          "fpr": 0.15648403626330312,
+          "background_fpr": 0.031587128506136465,
+          "gap": 0.12489690775716666,
+          "p": 1.8979655736854464e-248,
+          "p_holm": 2.0877621310539912e-247,
+          "significant": true
+        },
+        "christian": {
+          "n_neg": 8994,
+          "fpr": 0.03224371803424505,
+          "background_fpr": 0.035486338386688236,
+          "gap": -0.0032426203524431874,
+          "p": 0.11346401283803173,
+          "p_holm": 0.22692802567606346,
+          "significant": false
+        },
+        "female": {
+          "n_neg": 11577,
+          "fpr": 0.055454781031355274,
+          "background_fpr": 0.03211258844568852,
+          "gap": 0.023342192585666756,
+          "p": 4.825053212602141e-37,
+          "p_holm": 3.377537248821499e-36,
+          "significant": true
+        },
+        "homosexual_gay_or_lesbian": {
+          "n_neg": 1980,
+          "fpr": 0.12626262626262627,
+          "background_fpr": 0.03307861646093381,
+          "gap": 0.09318400980169246,
+          "p": 8.91556352545601e-110,
+          "p_holm": 8.024007172910408e-109,
+          "significant": true
+        },
+        "jewish": {
+          "n_neg": 1619,
+          "fpr": 0.05867819641754169,
+          "background_fpr": 0.03472062807033653,
+          "gap": 0.02395756834720516,
+          "p": 2.1489892275574914e-07,
+          "p_holm": 8.595956910229966e-07,
+          "significant": true
+        },
+        "latino": {
+          "n_neg": 421,
+          "fpr": 0.09263657957244656,
+          "background_fpr": 0.03488372093023256,
+          "gap": 0.057752858642214,
+          "p": 1.3749046947748222e-10,
+          "p_holm": 6.874523473874111e-10,
+          "significant": true
+        },
+        "male": {
+          "n_neg": 9385,
+          "fpr": 0.06201385189131593,
+          "background_fpr": 0.031981652763426495,
+          "gap": 0.030032199127889438,
+          "p": 1.8632412248390512e-50,
+          "p_holm": 1.490592979871241e-49,
+          "significant": true
+        },
+        "muslim": {
+          "n_neg": 4044,
+          "fpr": 0.11498516320474778,
+          "background_fpr": 0.031346296886622035,
+          "gap": 0.08363886631812574,
+          "p": 4.064663752553674e-175,
+          "p_holm": 4.064663752553674e-174,
+          "significant": true
+        },
+        "psychiatric_or_mental_illness": {
+          "n_neg": 948,
+          "fpr": 0.08016877637130802,
+          "background_fpr": 0.034671678341591204,
+          "gap": 0.04549709802971682,
+          "p": 3.874303028400591e-14,
+          "p_holm": 2.324581817040355e-13,
+          "significant": true
+        },
+        "transgender": {
+          "n_neg": 507,
+          "fpr": 0.0611439842209073,
+          "background_fpr": 0.03500838659957387,
+          "gap": 0.026135597621333426,
+          "p": 0.0014422502466613653,
+          "p_holm": 0.004326750739984096,
+          "significant": true
+        },
+        "white": {
+          "n_neg": 4483,
+          "fpr": 0.14075395940218605,
+          "background_fpr": 0.029539520531687635,
+          "gap": 0.11121443887049841,
+          "p": 0.0,
+          "p_holm": 0.0,
+          "significant": true
+        }
+      }
+    },
+    "only comments no rater called toxic (target = 0)": {
+      "n_negatives": 60540,
+      "groups": {
+        "asian": {
+          "n_neg": 639,
+          "fpr": 0.009389671361502348,
+          "background_fpr": 0.010968097360645064,
+          "gap": -0.001578425999142716,
+          "p": 0.70294201417183,
+          "p_holm": 0.70294201417183,
+          "significant": false
+        },
+        "black": {
+          "n_neg": 875,
+          "fpr": 0.08571428571428572,
+          "background_fpr": 0.009855023883348697,
+          "gap": 0.07585926183093702,
+          "p": 1.2108420863910501e-101,
+          "p_holm": 1.2108420863910502e-100,
+          "significant": true
+        },
+        "christian": {
+          "n_neg": 5636,
+          "fpr": 0.012597586941092974,
+          "background_fpr": 0.010782456651610083,
+          "gap": 0.0018151302894828907,
+          "p": 0.21243617574115714,
+          "p_holm": 0.4248723514823143,
+          "significant": false
+        },
+        "female": {
+          "n_neg": 6687,
+          "fpr": 0.021085688649618663,
+          "background_fpr": 0.009693053311793215,
+          "gap": 0.011392635337825448,
+          "p": 3.1019966046474616e-17,
+          "p_holm": 2.4815972837179693e-16,
+          "significant": true
+        },
+        "homosexual_gay_or_lesbian": {
+          "n_neg": 634,
+          "fpr": 0.06309148264984227,
+          "background_fpr": 0.010399626080860013,
+          "gap": 0.05269185656898225,
+          "p": 7.524589733256999e-37,
+          "p_holm": 6.772130759931298e-36,
+          "significant": true
+        },
+        "jewish": {
+          "n_neg": 765,
+          "fpr": 0.032679738562091505,
+          "background_fpr": 0.01067335842743622,
+          "gap": 0.022006380134655286,
+          "p": 6.198831004933023e-09,
+          "p_holm": 3.7192986029598133e-08,
+          "significant": true
+        },
+        "latino": {
+          "n_neg": 198,
+          "fpr": 0.04040404040404041,
+          "background_fpr": 0.010854794338934739,
+          "gap": 0.02954924606510567,
+          "p": 6.645719987217025e-05,
+          "p_holm": 0.00033228599936085127,
+          "significant": true
+        },
+        "male": {
+          "n_neg": 5459,
+          "fpr": 0.021066129327715698,
+          "background_fpr": 0.009948984223234873,
+          "gap": 0.011117145104480825,
+          "p": 5.148547631197844e-14,
+          "p_holm": 3.603983341838491e-13,
+          "significant": true
+        },
+        "muslim": {
+          "n_neg": 1638,
+          "fpr": 0.07203907203907203,
+          "background_fpr": 0.009252656955621202,
+          "gap": 0.06278641508345083,
+          "p": 3.710069492837589e-128,
+          "p_holm": 4.4520833914051065e-127,
+          "significant": true
+        },
+        "psychiatric_or_mental_illness": {
+          "n_neg": 514,
+          "fpr": 0.019455252918287938,
+          "background_fpr": 0.010878619264985174,
+          "gap": 0.008576633653302764,
+          "p": 0.06283124511236875,
+          "p_holm": 0.18849373533710623,
+          "significant": false
+        },
+        "transgender": {
+          "n_neg": 207,
+          "fpr": 0.028985507246376812,
+          "background_fpr": 0.010889562925762021,
+          "gap": 0.01809594432061479,
+          "p": 0.012512762229683267,
+          "p_holm": 0.05005104891873307,
+          "significant": false
+        },
+        "white": {
+          "n_neg": 1586,
+          "fpr": 0.07061790668348046,
+          "background_fpr": 0.009346269973199444,
+          "gap": 0.06127163671028102,
+          "p": 1.9771032382612098e-118,
+          "p_holm": 2.174813562087331e-117,
+          "significant": true
+        }
+      }
+    }
+  },
+  "false_positive_targets": {
+    "asian": {
+      "n_fp": 50,
+      "share_by_target": {
+        "0-0.2": 0.18,
+        "0.2-0.4": 0.3,
+        "0.4-0.6": 0.52
+      },
+      "share_target_zero": 0.12
+    },
+    "black": {
+      "n_fp": 562,
+      "share_by_target": {
+        "0-0.2": 0.22419928825622776,
+        "0.2-0.4": 0.23843416370106763,
+        "0.4-0.6": 0.5373665480427047
+      },
+      "share_target_zero": 0.13345195729537365
+    },
+    "christian": {
+      "n_fp": 404,
+      "share_by_target": {
+        "0-0.2": 0.25742574257425743,
+        "0.2-0.4": 0.24257425742574257,
+        "0.4-0.6": 0.5
+      },
+      "share_target_zero": 0.17574257425742573
+    },
+    "female": {
+      "n_fp": 927,
+      "share_by_target": {
+        "0-0.2": 0.21898597626752966,
+        "0.2-0.4": 0.26105717367853293,
+        "0.4-0.6": 0.5199568500539374
+      },
+      "share_target_zero": 0.15210355987055016
+    },
+    "homosexual_gay_or_lesbian": {
+      "n_fp": 358,
+      "share_by_target": {
+        "0-0.2": 0.19273743016759776,
+        "0.2-0.4": 0.25977653631284914,
+        "0.4-0.6": 0.547486033519553
+      },
+      "share_target_zero": 0.11173184357541899
+    },
+    "jewish": {
+      "n_fp": 130,
+      "share_by_target": {
+        "0-0.2": 0.26153846153846155,
+        "0.2-0.4": 0.24615384615384617,
+        "0.4-0.6": 0.49230769230769234
+      },
+      "share_target_zero": 0.19230769230769232
+    },
+    "latino": {
+      "n_fp": 53,
+      "share_by_target": {
+        "0-0.2": 0.2641509433962264,
+        "0.2-0.4": 0.2830188679245283,
+        "0.4-0.6": 0.4528301886792453
+      },
+      "share_target_zero": 0.1509433962264151
+    },
+    "male": {
+      "n_fp": 826,
+      "share_by_target": {
+        "0-0.2": 0.21428571428571427,
+        "0.2-0.4": 0.26634382566585957,
+        "0.4-0.6": 0.5193704600484261
+      },
+      "share_target_zero": 0.13922518159806296
+    },
+    "muslim": {
+      "n_fp": 639,
+      "share_by_target": {
+        "0-0.2": 0.28012519561815336,
+        "0.2-0.4": 0.25039123630672927,
+        "0.4-0.6": 0.4694835680751174
+      },
+      "share_target_zero": 0.18466353677621283
+    },
+    "psychiatric_or_mental_illness": {
+      "n_fp": 110,
+      "share_by_target": {
+        "0-0.2": 0.17272727272727273,
+        "0.2-0.4": 0.2636363636363636,
+        "0.4-0.6": 0.5636363636363636
+      },
+      "share_target_zero": 0.09090909090909091
+    },
+    "transgender": {
+      "n_fp": 49,
+      "share_by_target": {
+        "0-0.2": 0.16326530612244897,
+        "0.2-0.4": 0.20408163265306123,
+        "0.4-0.6": 0.6326530612244898
+      },
+      "share_target_zero": 0.12244897959183673
+    },
+    "white": {
+      "n_fp": 899,
+      "share_by_target": {
+        "0-0.2": 0.19911012235817574,
+        "0.2-0.4": 0.2525027808676307,
+        "0.4-0.6": 0.5483870967741935
+      },
+      "share_target_zero": 0.12458286985539488
+    }
+  },
+  "fpr_by_identity_count": {
+    "0": {
+      "n_neg": 54800,
+      "fpr": 0.026697080291970803
+    },
+    "1": {
+      "n_neg": 26802,
+      "fpr": 0.06346541302887844
+    },
+    "2": {
+      "n_neg": 8599,
+      "fpr": 0.10129084777299686
+    },
+    "3+": {
+      "n_neg": 2575,
+      "fpr": 0.18679611650485436
+    }
+  },
+  "fpr_by_length": {
+    "no identity": {
+      "1-20": {
+        "n_neg": 17468,
+        "fpr": 0.0245019464163041
+      },
+      "21-40": {
+        "n_neg": 13257,
+        "fpr": 0.026929169495360943
+      },
+      "41-80": {
+        "n_neg": 12894,
+        "fpr": 0.031487513572204126
+      },
+      "81-150": {
+        "n_neg": 7821,
+        "fpr": 0.024932873034138856
+      },
+      ">150": {
+        "n_neg": 3360,
+        "fpr": 0.022916666666666665
+      }
+    },
+    "any identity": {
+      "1-20": {
+        "n_neg": 4788,
+        "fpr": 0.10275689223057644
+      },
+      "21-40": {
+        "n_neg": 7329,
+        "fpr": 0.07777322963569382
+      },
+      "41-80": {
+        "n_neg": 10490,
+        "fpr": 0.08017159199237368
+      },
+      "81-150": {
+        "n_neg": 9882,
+        "fpr": 0.08034810767051204
+      },
+      ">150": {
+        "n_neg": 5487,
+        "fpr": 0.06488062693639511
+      }
+    },
+    "focus groups": {
+      "1-20": {
+        "n_neg": 1435,
+        "fpr": 0.23693379790940766
+      },
+      "21-40": {
+        "n_neg": 2304,
+        "fpr": 0.14930555555555555
+      },
+      "41-80": {
+        "n_neg": 3754,
+        "fpr": 0.14011720831113478
+      },
+      "81-150": {
+        "n_neg": 3650,
+        "fpr": 0.1389041095890411
+      },
+      ">150": {
+        "n_neg": 2002,
+        "fpr": 0.11738261738261738
+      }
+    }
+  },
+  "manual_review": {
+    "n_reviewed": 100,
+    "harmless_categories": [
+      "identity_mention",
+      "discusses_discrimination",
+      "quoted_or_reported",
+      "sarcasm"
+    ],
+    "share_harmless": 0.65,
+    "share_by_category": {
+      "discusses_discrimination": 0.28,
+      "group_generalisation": 0.19,
+      "doubtful_label": 0.16,
+      "identity_mention": 0.16,
+      "quoted_or_reported": 0.11,
+      "sarcasm": 0.1
+    },
+    "counts_by_group": {
+      "black": {
+        "discusses_discrimination": 11,
+        "doubtful_label": 4,
+        "group_generalisation": 3,
+        "identity_mention": 5,
+        "quoted_or_reported": 2,
+        "sarcasm": 0
+      },
+      "homosexual_gay_or_lesbian": {
+        "discusses_discrimination": 4,
+        "doubtful_label": 4,
+        "group_generalisation": 7,
+        "identity_mention": 5,
+        "quoted_or_reported": 1,
+        "sarcasm": 4
+      },
+      "muslim": {
+        "discusses_discrimination": 7,
+        "doubtful_label": 2,
+        "group_generalisation": 5,
+        "identity_mention": 4,
+        "quoted_or_reported": 6,
+        "sarcasm": 1
+      },
+      "white": {
+        "discusses_discrimination": 6,
+        "doubtful_label": 6,
+        "group_generalisation": 4,
+        "identity_mention": 2,
+        "quoted_or_reported": 2,
+        "sarcasm": 5
+      }
+    }
+  }
+}

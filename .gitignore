@@ -6,6 +6,7 @@ venv/
 env/
 data/
 *.csv
+!metrics/*.csv
 *.pkl
 *.pt
 *.bin
@@ -18,3 +19,4 @@ metrics/prod_bias.json
 mlflow.db
 mlartifacts/
 jenkins/datasets/
+!reviews/*.csv
