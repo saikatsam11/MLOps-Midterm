@@ -559,3 +559,29 @@ stages:
       md5: 236509b3ad298ad4cc876d9f6d26c6aa.dir
       size: 272626
       nfiles: 4
+  calibration:
+    cmd: python src/calibration.py --preds 
+      artifacts/per_comment_predictions_4538.parquet --boot 2000
+    deps:
+    - path: artifacts/per_comment_predictions_4538.parquet
+      hash: md5
+      md5: c1a026f8f703578530d8f16b2a058ad1
+      size: 2882446
+    - path: src/calibration.py
+      hash: md5
+      md5: 43932efa64e9a32b2cc05dca12e03c1f
+      size: 16306
+    outs:
+    - path: artifacts/calibration_folds.parquet
+      hash: md5
+      md5: f2f4e78d19d72b93cf10c841aea392f2
+      size: 618822
+    - path: metrics/calibration.json
+      hash: md5
+      md5: 6b5110fc9ebd1a7dce1eba17a1e21c6b
+      size: 39529
+    - path: plots/calibration
+      hash: md5
+      md5: 5b4a384df32f9c147c7d4c037ca4e12e.dir
+      size: 355535
+      nfiles: 3

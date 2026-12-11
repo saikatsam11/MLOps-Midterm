@@ -127,3 +127,18 @@ stages:
           cache: false
       - plots/error_patterns:
           cache: false
+
+
+  # Group 5, Student 4: subgroup calibration and uncertainty analysis.
+  calibration:
+    cmd: python src/calibration.py --preds artifacts/per_comment_predictions_4538.parquet --boot 2000
+    deps:
+      - src/calibration.py
+      - artifacts/per_comment_predictions_4538.parquet
+    outs:
+      - artifacts/calibration_folds.parquet
+      - plots/calibration:
+          cache: false
+    metrics:
+      - metrics/calibration.json:
+          cache: false
